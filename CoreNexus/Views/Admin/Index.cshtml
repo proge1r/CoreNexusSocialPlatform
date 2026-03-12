@@ -1,0 +1,44 @@
+﻿@model IEnumerable<CoreNexus.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<h1>User Management</h1>
+
+<table class="table mt-4">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@(user.IsBlocked ? "Blocked" : "Active")</td>
+                <td>
+                    <form asp-action="ToggleBlock" method="post" class="d-inline">
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        <button type="submit" class="btn btn-sm @(user.IsBlocked ? "btn-success" : "btn-danger")">
+                            @(user.IsBlocked ? "Unblock" : "Block")
+                        </button>
+                    </form>
+                
+                    <form asp-action="ChangeRole" method="post" class="d-inline ms-2">
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        <select name="roleName" onchange="this.form.submit()" class="form-select-sm d-inline">
+                            <option>Change Role</option>
+                            <option value="User">User</option>
+                            <option value="Moderator">Moderator</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

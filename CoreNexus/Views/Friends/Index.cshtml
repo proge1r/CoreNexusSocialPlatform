@@ -1,0 +1,29 @@
+﻿@model IEnumerable<CoreNexus.Models.Friendship>
+
+@{
+    ViewData["Title"] = "Friends";
+}
+
+<h1>My Friends</h1>
+
+<div class="mt-4">
+    @if (!Model.Any())
+    {
+        <p>No friends or pending requests yet.</p>
+    }
+    else
+    {
+        <ul class="list-group">
+            @foreach (var f in Model)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>@(f.IsAccepted ? "Friend: " : "Request: ") @(f.Requester?.Email == User.Identity?.Name ? f.Receiver?.Email : f.Requester?.Email)</span>
+                    @if (!f.IsAccepted && f.Receiver?.Email == User.Identity?.Name)
+                    {
+                        <a asp-action="AcceptRequest" asp-route-requestId="@f.Id" class="btn btn-sm btn-primary">Accept</a>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</div>
